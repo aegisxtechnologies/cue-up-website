@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T17:53:55.948377+00:00",
+  "title": "Design System: CueUp website",
+  "extensions": {
+    "colorMeta": {
+      "wall": {
+        "role": "neutral",
+        "displayName": "Wall",
+        "canonical": "#0A0A0A",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Surface Raised",
+        "canonical": "#1E1E1E",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#2C2C2C",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Line Soft",
+        "canonical": "#222222",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#F5F5F5",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#A0A0A0",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "canonical": "#8A8A8A",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "confirmed-green": {
+        "role": "primary",
+        "displayName": "Confirmed Green",
+        "canonical": "#2FCB5E",
+        "tonalRamp": [
+          "#193321",
+          "#196d33",
+          "#249d49",
+          "#2fcc5f",
+          "#5cd982",
+          "#8ce4a6",
+          "#bbefcb",
+          "#eef7f1"
+        ]
+      },
+      "green-ink": {
+        "role": "primary",
+        "displayName": "Green Ink",
+        "canonical": "#7BE29A",
+        "tonalRamp": [
+          "#193421",
+          "#186f32",
+          "#239e48",
+          "#2dce5e",
+          "#5bdb81",
+          "#8be5a6",
+          "#baf0ca",
+          "#eef7f0"
+        ]
+      },
+      "waiting-amber": {
+        "role": "secondary",
+        "displayName": "Waiting Amber",
+        "canonical": "#F2A24E",
+        "tonalRamp": [
+          "#382714",
+          "#7e4509",
+          "#b4630d",
+          "#ea8011",
+          "#f19d44",
+          "#f5b97b",
+          "#f9d6b1",
+          "#f8f2ec"
+        ]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Coral",
+        "canonical": "#F0846C",
+        "tonalRamp": [
+          "#371b15",
+          "#7a200c",
+          "#af2e12",
+          "#e43d17",
+          "#ec6749",
+          "#f2937e",
+          "#f7bfb3",
+          "#f8efed"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Blue",
+        "canonical": "#86B7F2",
+        "tonalRamp": [
+          "#152537",
+          "#0d3e7a",
+          "#1359ae",
+          "#1874e3",
+          "#4a93ec",
+          "#7fb3f1",
+          "#b3d2f7",
+          "#edf2f8"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One per page: hero and page titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step, rule, club and pro names."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Paragraph under a page title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Supporting copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, nav, facts, numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "phone",
+        "value": "0 0 0 1px #000, 0 40px 80px -30px rgba(0,0,0,0.9), 0 20px 40px -24px rgba(47,203,94,0.18)",
+        "purpose": "Phone frames."
+      },
+      {
+        "name": "floating-card",
+        "value": "0 30px 60px -20px rgba(0,0,0,0.85)",
+        "purpose": "Result card and score-entry card."
+      },
+      {
+        "name": "button-primary",
+        "value": "0 8px 24px -10px rgba(255,255,255,0.35)",
+        "purpose": "Primary button glow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All motion; no bounce."
+      },
+      {
+        "name": "hero-moment",
+        "value": "phones rise 1s; card in at 0.6s; waiting to confirmed at 2.6s; rating 1200 to 1211 at 3s",
+        "purpose": "The one authored moment; reduced motion shows the final state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "single-column",
+        "value": "960px"
+      },
+      {
+        "name": "compact-nav",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action on a screen.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">See how it works <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn-primary{font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:#fff;color:#0a0a0a;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 8px 24px -10px rgba(255,255,255,.35);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}.ds-btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px -10px rgba(255,255,255,.45)}.ds-btn-primary:active{transform:none}.ds-btn-primary:focus-visible{outline:2px solid #2fcb5e;outline-offset:3px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary link inside a panel.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">Fair play rules</a>",
+      "css": ".ds-btn-quiet{font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;background:#1e1e1e;border:1px solid #2c2c2c;color:#fff;font-weight:700;font-size:16px;text-decoration:none}.ds-btn-quiet:hover{background:#262626}.ds-btn-quiet:active{background:#1e1e1e}.ds-btn-quiet:focus-visible{outline:2px solid #2fcb5e;outline-offset:3px}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Non-interactive launch status.",
+      "html": "<p class=\"ds-status\"><span class=\"ds-dot\"></span>In development. Android first, iPhone after.</p>",
+      "css": ".ds-status{font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;min-height:52px;margin:0;padding:0 18px;border-radius:999px;border:1px solid #2c2c2c;background:#141414;color:#e6e6e6;font-size:15px;font-weight:600}.ds-dot{width:8px;height:8px;border-radius:50%;background:#f2a24e;box-shadow:0 0 0 4px rgba(242,162,78,.12)}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-current",
+      "description": "Page links with the current page marked.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">How it works</a><a href=\"#\">Clubs</a><a href=\"#\">Pakistan pros</a><a href=\"#\">Fair play</a></nav>",
+      "css": ".ds-nav{font-family:Inter,system-ui,sans-serif;display:flex;gap:4px;background:#0a0a0a;padding:8px}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;font-weight:600;color:#a0a0a0;text-decoration:none}.ds-nav a:hover{color:#fff;background:#141414}.ds-nav a[aria-current=page]{color:#fff;background:#1e1e1e}.ds-nav a:focus-visible{outline:2px solid #2fcb5e;outline-offset:3px}.ds-nav a:active{background:#1e1e1e}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Green inline link to another page.",
+      "html": "<a class=\"ds-link\" href=\"#\">Clubs on CueUp <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link{font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:700;color:#7be29a;text-decoration:none;text-underline-offset:5px}.ds-link:hover{text-decoration:underline}.ds-link svg{transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-link:hover svg{transform:translateX(3px)}.ds-link:focus-visible{outline:2px solid #2fcb5e;outline-offset:3px}.ds-link:active{color:#2fcb5e}"
+    },
+    {
+      "name": "Result Card",
+      "kind": "custom",
+      "description": "Signature: a sample result confirmed by both, rating moved.",
+      "html": "<div class=\"ds-result\"><div class=\"ds-row\"><span class=\"ds-av\">HA</span><div class=\"ds-t\"><b>You vs Hamza Ali</b><small>15 reds, best of 5</small></div><b class=\"ds-score\">3–1</b></div><p class=\"ds-done\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg> Confirmed by both</p><div class=\"ds-rating\"><span>Your rating</span><span><b>1211</b> <em>+11</em></span></div></div>",
+      "css": ".ds-result{font-family:Inter,system-ui,sans-serif;width:340px;padding:18px;border-radius:20px;background:#141414;border:1px solid #2c2c2c;color:#f5f5f5;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}.ds-row{display:flex;align-items:center;gap:12px}.ds-av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid #f2a24e;background:#1e1e1e;font-size:13px;font-weight:800}.ds-t{flex:1;display:grid;font-size:15px}.ds-t small{color:#a0a0a0;font-size:13px}.ds-score{font-size:24px;font-variant-numeric:tabular-nums}.ds-done{display:flex;align-items:center;gap:10px;min-height:44px;margin:14px 0 0;padding:0 14px;border-radius:12px;background:rgba(47,203,94,.12);color:#7be29a;font-weight:700;font-size:14px}.ds-done svg{color:#2fcb5e}.ds-rating{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid #2c2c2c;color:#a0a0a0;font-size:14px}.ds-rating b{font-size:22px;color:#2fcb5e;font-variant-numeric:tabular-nums}.ds-rating em{font-style:normal;padding:2px 8px;border-radius:999px;background:rgba(47,203,94,.12);color:#7be29a;font-weight:800;font-size:13px}"
+    },
+    {
+      "name": "Notice",
+      "kind": "card",
+      "description": "Amber notice, e.g. not an official PBSA ranking.",
+      "html": "<p class=\"ds-notice\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 7.5v.5\"/></svg><span>This is not an official PBSA ranking.</span></p>",
+      "css": ".ds-notice{font-family:Inter,system-ui,sans-serif;display:flex;gap:12px;align-items:flex-start;margin:0;padding:16px 18px;border-radius:14px;background:rgba(242,162,78,.12);border:1px solid rgba(242,162,78,.35);color:#f6d3ad;font-size:15px}.ds-notice svg{color:#f2a24e;flex:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The app, opened up",
+    "overview": "The website is the CueUp app laid flat on a page. It uses the same near-black wall, the same green for \"confirmed\", the same white primary button and the same Inter type, so a player who sees the site and then the app recognises one product. The design is a well-made standard app site in the manner of Chess.com: bold headlines, real app screens in dark phone frames, plain sections, nothing themed or costumed.\n\nProof beats decoration. The pages are built on the real app screens and one authored moment, a result card that goes from waiting to confirmed while the rating moves. Every name, club and rating shown is sample data and is labelled as such.\n\nThe site rejects the previous scoreboard costume (baize board, condensed signage type, ball-coloured rails), neon glows, glass panels and decorative icon tiles.",
+    "keyCharacteristics": [
+      "Dark wall with one affirmative green; amber only for \"waiting\".",
+      "Inter at every size; heavy, tightly tracked headlines; tabular figures for scores and ratings.",
+      "Real app screens in phone frames as the main imagery.",
+      "Five pages sharing one sticky header and one footer."
+    ],
+    "rules": [
+      {
+        "name": "The Green Means Confirmed Rule",
+        "body": "Green marks things that have been confirmed or are the action that completes the loop; it is never used as general decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Wash, Not Fill Rule",
+        "body": "Status colours appear as a 12% wash behind tinted text (`rgba(47,203,94,0.12)`, `rgba(242,162,78,0.12)`), never as solid blocks behind body text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numbers Line Up Rule",
+        "body": "Scores, ratings and counts always use `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** label every app screen, name, club and rating as invented sample data, close to where it appears.",
+      "**Do** keep the white primary button (#FFFFFF on #0A0A0A text) as the only filled button on a screen.",
+      "**Do** use green (#2FCB5E) for confirmed and amber (#F2A24E) for waiting, consistently.",
+      "**Do** keep sample stories consistent within a page (the hero card's 3–1 against Hamza matches the Play screen's recent match).",
+      "**Do** draw icons as inline SVG, 24px grid, 2px stroke, round caps.",
+      "**Do** keep touch targets at least 44–48px and the green 2px focus ring."
+    ],
+    "donts": [
+      "**Don't** show betting, stakes, prizes or money anywhere.",
+      "**Don't** present the Pakistan pros or any ranking as official or PBSA-endorsed.",
+      "**Don't** put a small label or \"Step 1\" line above a heading; put the number in the heading.",
+      "**Don't** use emoji or Unicode glyphs as icons, gradient text, glass panels or one-sided borders.",
+      "**Don't** bring back the scoreboard costume: baize, condensed signage type, ball-coloured rails.",
+      "**Don't** name a CSS class after a Tailwind utility (`table`, `hidden`, `block`, `grid`, `flex`); Tailwind is imported and would style it."
+    ]
+  }
+}

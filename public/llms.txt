@@ -1,0 +1,17 @@
+# CueUp
+
+> CueUp is a snooker app for friends who play at clubs in Pakistan. Two friends challenge each other, play, one enters the score, and the other confirms it. Only then does an Elo-style rating move. New players pick a starting rating, and seven named tiers run from Beginner to Snooker Legend. The app is in development: Android first, iPhone after, starting in Islamabad and Rawalpindi. There is no betting, no stakes and no money in CueUp.
+
+## Pages
+
+- [Home](/): what CueUp is, a playable scoreboard, a friends leaderboard and feed you can try, and a practice snooker table.
+- [Features](/features): every part of the app with real screens: getting started, the feed, challenges, results and disputes, rating tiers, friends, clubs, Pakistan pros, profile and privacy.
+- [How it works](/how-it-works): challenge, play and enter the score, confirm or dispute; match formats (15, 10 or 6 reds; best of 1, 3 or 5); how the rating moves; the seven rating tiers.
+- [Clubs](/clubs): how clubs appear in CueUp; launch in Islamabad and Rawalpindi.
+- [Pakistan pros](/pros): six players from January 2026 news reports. Not an official PBSA ranking.
+- [About and fair play](/about): who CueUp is for, the fair-play rules, and what is in the first release.
+
+## Notes
+
+- All names, clubs and ratings shown in app screens and demos on this site are invented sample data.
+- CueUp is not affiliated with the PBSA.

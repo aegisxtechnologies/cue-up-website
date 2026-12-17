@@ -32,16 +32,22 @@ The app (Flutter, Android first, iPhone after; Firebase backend) is in developme
 
 - Marketing site only: no login, booking or accounts on the web. No signup or waitlist for now (owner decision). The only call to action is the "In development. Android first, iPhone after." status; a store link can replace it at launch.
 - Language: English only. Layout must not block a later Urdu version.
-- Rating is Elo-style, starting at 1200. A result counts only when the other player confirms it, with a dispute path.
+- Rating is Elo-style with K = 24 (an even match moves each player 12). New players pick a starting rating of 200, 600, 900, 1200, 1600, 2000 or 2400 after filling in their profile; after that only confirmed matches move it. A result counts only when the other player confirms it, with a dispute path (wrong frame count, we didn't play, wrong opponent, something else).
+- Rating tiers: Beginner (below 400), Intermediate (400–799), Shotmaker (800–1199), Break Builder (1200–1599), Club Ace (1600–1999), Cue Master (2000–2399), Snooker Legend (2400+).
+- Sign-in in the app is Google only. A player's email and phone number are never shown to another user. Friends are found through WhatsApp invites or phone contacts (numbers are only matched, nothing is shared).
+- Moderation in Phase 1: report a post or player (spam, abuse, fake score, betting), block a user, choose who can challenge you (friends only or anyone).
+- Source of truth for app features and screens: the prototype bundle (53 Phase 1 screens and `CueUp-Phase1-screens.html`) shared by the owner on 2026-12-17. Screens used on the site live in `public/screens/` as 560×1212 webp.
 - No betting and no money in the product; the site must never suggest stakes, prizes or gambling.
 - Pakistan pros data comes from news reports; the app says it is not an official PBSA ranking. The site must never present pros or ranks as official.
-- No app store links exist yet. CueUp is a working name; the final store name is undecided.
-- Undecided: domain, hosting, first launch city, real club list.
+- No app store links exist yet. CueUp is the final store name.
+- First launch city: Islamabad / Rawalpindi.
+- Real clubs: the launch list is decided, but the names have not been provided yet. Until they are, the site keeps invented sample clubs, labelled as sample data.
+- Undecided: domain, hosting.
 - All names, clubs and ratings in the prototype screens are invented sample data. If screens appear on the site, label them as sample data.
 
 ## Brand Commitments
 
-Name: CueUp. Logo exists: a green rounded tile with a white cue ball and a red ball, beside a bold "CueUp" wordmark in a clean sans (Inter). The app's visual language is dark: background #0A0A0A, surfaces #141414 and #1E1E1E, green #2FCB5E as the affirmative color, red ball #B3261E, amber #F2A24E, coral #F0846C, blue #86B7F2, white primary buttons with dark text, Inter type. UI copy is plain English in sentence case, and buttons name their action. The website should read as the same product as the app.
+Name: CueUp. Logo exists: a green rounded tile with a white cue ball and a red ball, beside a bold "CueUp" wordmark in a clean sans (Inter). On the website header and footer the mark is shown without the green tile (just the red ball and cue ball), at the owner's request; the tile version stays for the app icon and browser favicon. The app's visual language is dark: background #0A0A0A, surfaces #141414 and #1E1E1E, green #2FCB5E as the affirmative color, red ball #B3261E, amber #F2A24E, coral #F0846C, blue #86B7F2, white primary buttons with dark text, Inter type. UI copy is plain English in sentence case, and buttons name their action. The website should read as the same product as the app.
 
 ## Evidence on Hand
 
