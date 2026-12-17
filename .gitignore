@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*.local
+next-env.d.ts
+.impeccable/review
+.impeccable/questions
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.claude/settings.local.json
