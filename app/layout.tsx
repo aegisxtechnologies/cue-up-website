@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import JsonLd from "./components/JsonLd";
+import ShareWhatsApp from "./components/ShareWhatsApp";
 import { PAGES } from "./components/pages";
 import { INDEXABLE, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./lib/site";
 import "./globals.css";
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <span>CueUp</span>
               </Link>
               <p>Snooker with your friends, scored fairly. In development. Android first, iPhone after.</p>
+              <ShareWhatsApp className="foot-share" label="Tell a friend on WhatsApp" />
             </div>
             <nav className="foot-nav" aria-label="Footer">
               <Link href="/">Home</Link>

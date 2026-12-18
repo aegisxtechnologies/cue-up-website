@@ -1,6 +1,7 @@
 import Link from "next/link";
 import JsonLd, { breadcrumbs } from "../components/JsonLd";
-import PhoneShot from "../components/PhoneShot";
+import FeatureNav from "../components/FeatureNav";
+import ShotGallery, { type Shot } from "../components/ShotGallery";
 import Tiers from "../components/Tiers";
 import { ArrowRight } from "../components/Icons";
 import { pageMeta, SITE_URL } from "../lib/site";
@@ -12,7 +13,6 @@ export const metadata = pageMeta({
     "Every CueUp feature with real app screens: profile setup, the feed with Shabash, challenges, confirmed results and disputes, rating tiers, friends head to head, clubs, Pakistan pros and privacy.",
 });
 
-type Shot = { src: string; cap: string; alt: string };
 type Area = {
   id: string;
   nav: string;
@@ -199,26 +199,14 @@ export default function Features() {
         </div>
       </header>
 
-      <nav className="fx-jump" aria-label="Features on this page">
-        <div className="wrap">
-          <ul>
-            {AREAS.map((a) => (
-              <li key={a.id}>
-                <a href={`#${a.id}`}>{a.nav}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
+      <FeatureNav items={AREAS.map(({ id, nav }) => ({ id, nav }))} />
 
-      {AREAS.map((a, i) => (
+      {AREAS.map((a) => (
         <section className="section fx-area" id={a.id} key={a.id} aria-labelledby={`${a.id}-title`}>
           <div className="wrap">
             <div className="fx-head">
               <div>
-                <h2 id={`${a.id}-title`}>
-                  <span className="step-n">{String(i + 1).padStart(2, "0")}</span> {a.title}
-                </h2>
+                <h2 id={`${a.id}-title`}>{a.title}</h2>
                 <p className="fx-intro">{a.intro}</p>
                 {a.link && (
                   <Link className="text-link" href={a.link.href}>
@@ -239,18 +227,7 @@ export default function Features() {
 
             {a.extra === "tiers" && <Tiers />}
 
-            {a.shots.length > 0 && (
-              <ul className="fx-shots" aria-label={`${a.nav} screens`}>
-                {a.shots.map((s) => (
-                  <li key={s.src}>
-                    <figure>
-                      <PhoneShot src={`/screens/${s.src}.webp`} alt={`${s.alt}, with sample data`} lazy />
-                      <figcaption>{s.cap}</figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {a.shots.length > 0 && <ShotGallery label={a.nav} shots={a.shots} />}
           </div>
         </section>
       ))}

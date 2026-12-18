@@ -1,20 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { K } from "../lib/rating";
+import Link from "next/link";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { circle, initials, useCircle, type LastResult } from "./circle";
+import { eloGain, tierOf } from "../lib/rating";
 
 const NUMBERS = [0, 1, 2, 3, 4, 5];
-const START = 1200;
 
 type Phase = "entering" | "waiting" | "confirmed" | "disputed";
-
-/** Elo-style change for player A: positive if A gains. */
-function eloDelta(ra: number, rb: number, fa: number, fb: number) {
-  if (fa === fb) return 0;
-  const expectedA = 1 / (1 + Math.pow(10, (rb - ra) / 400));
-  const scoreA = fa > fb ? 1 : 0;
-  return Math.round(K * (scoreA - expectedA));
-}
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -28,12 +21,12 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-/** Counts smoothly to the target number. */
-function useAnimatedNumber(target: number, reduced: boolean) {
+/** Counts smoothly to the target number, or jumps straight there when `instant`. */
+function useAnimatedNumber(target: number, instant: boolean) {
   const [value, setValue] = useState(target);
   const from = useRef(target);
   useEffect(() => {
-    if (reduced) {
+    if (instant) {
       setValue(target);
       from.current = target;
       return;
@@ -51,9 +44,17 @@ function useAnimatedNumber(target: number, reduced: boolean) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, reduced]);
+  }, [target, instant]);
   return value;
 }
+
+/** The frames of a result from your side: [yours, theirs]. */
+function framesFor(last: LastResult): [number, number] {
+  const [a, b] = last.score.split("–").map(Number);
+  return last.w === "me" ? [a, b] : [b, a];
+}
+const isMine = (last: LastResult | null) => !!last && (last.w === "me" || last.l === "me");
+const first = (name: string) => name.trim().split(/\s+/)[0] || "Your friend";
 
 // Headline split into words so each one can rise out of its own mask.
 function Words({ text }: { text: string }) {
@@ -73,13 +74,13 @@ function Words({ text }: { text: string }) {
 function Rail({
   name,
   frames,
-  tone,
+  hue,
   locked,
   onSet,
 }: {
   name: string;
   frames: number;
-  tone: "a" | "b";
+  hue: string;
   locked: boolean;
   onSet: (n: number) => void;
 }) {
@@ -129,8 +130,8 @@ function Rail({
       >
         <div className="sb-rail-bar" />
         <div
-          className={`sb-marker sb-marker-${tone}`}
-          style={{ left: `calc(26px + (100% - 52px) * ${frames / 5})`, ["--f" as string]: frames }}
+          className="sb-marker"
+          style={{ left: `calc(26px + (100% - 52px) * ${frames / 5})`, ["--f" as string]: frames, ["--c" as string]: hue }}
         />
       </div>
     </div>
@@ -177,47 +178,112 @@ function Cross() {
   );
 }
 
+function Chevron() {
+  return (
+    <svg className="sb-pick-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
+const HEADLINE = "Put a score on the board.";
+
 /**
- * The club scoreboard, now playable. Set the frames each friend won, send the score,
- * then confirm or dispute it as the other player. Ratings only move after confirmation,
- * using an Elo-style illustration. A short demo plays the first time the board is seen.
+ * The club scoreboard: you against a friend from the sample circle. Set the frames, send
+ * the score, then confirm or dispute it as your friend. Confirming records the result in
+ * the shared circle, so the leaderboard and feed further down the page move with it.
+ * The first time the board is seen it replays the hero match (already recorded), without
+ * changing anything.
  */
 export default function Scoreboard() {
   const reduced = usePrefersReducedMotion();
+  const { players, last } = useCircle();
   const ref = useRef<HTMLElement>(null);
   const timers = useRef<number[]>([]);
   const touched = useRef(false);
 
   const [live, setLive] = useState(false);
+  const [oppId, setOppId] = useState("hamza");
   const [fa, setFa] = useState(3);
   const [fb, setFb] = useState(1);
-  const [ra, setRa] = useState(START); // ratings before this match
-  const [rb, setRb] = useState(START);
   const [phase, setPhase] = useState<Phase>("confirmed");
+  const [replay, setReplay] = useState(false);
 
-  const delta = eloDelta(ra, rb, fa, fb);
-  const applied = phase === "confirmed";
-  const shownA = useAnimatedNumber(applied ? ra + delta : ra, reduced);
-  const shownB = useAnimatedNumber(applied ? rb - delta : rb, reduced);
+  const me = players.find((p) => p.me)!;
+  const others = players.filter((p) => !p.me);
+  const opp = others.find((p) => p.id === oppId) ?? others[0];
 
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
   };
 
-  // First time the board is in view: play the demo match, unless the visitor already touched it.
+  // Keep the latest values for the timers and effects below.
+  const now = useRef({ phase, last, reduced });
+  useLayoutEffect(() => {
+    now.current = { phase, last, reduced };
+  });
+
+  // A result of yours recorded anywhere (here, on the leaderboard, or loaded from an
+  // earlier visit) shows here as the confirmed match. A newer result between two friends
+  // clears the board for a fresh match.
+  useEffect(() => {
+    clearTimers();
+    setReplay(false);
+    if (isMine(last)) {
+      const [a, b] = framesFor(last!);
+      setOppId(last!.w === "me" ? last!.l : last!.w);
+      setFa(a);
+      setFb(b);
+      setPhase("confirmed");
+    } else if (now.current.phase === "confirmed") {
+      setFa(0);
+      setFb(0);
+      setPhase("entering");
+    }
+  }, [last]);
+
+  // The chosen friend was removed from the circle: start fresh with someone else.
+  const oppGone = !others.some((p) => p.id === oppId);
+  useEffect(() => {
+    if (!oppGone) return;
+    setOppId(others[0]?.id ?? "");
+    if (now.current.phase !== "confirmed" || !isMine(now.current.last)) {
+      setFa(0);
+      setFb(0);
+      setPhase("entering");
+    }
+  }, [oppGone]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const mineLast = last && ((last.w === "me" && last.l === opp.id) || (last.l === "me" && last.w === opp.id)) ? last : null;
+  const myChange = mineLast ? (mineLast.w === "me" ? mineLast.gain : -mineLast.gain) : 0;
+  // While the opening replay runs, show the ratings from before that match.
+  const pre = replay && phase !== "confirmed" ? myChange : 0;
+  const ra = me.rating - pre;
+  const rb = opp.rating + pre;
+  const settle = reduced || phase !== "confirmed";
+  const shownA = useAnimatedNumber(ra, settle);
+  const shownB = useAnimatedNumber(rb, settle);
+  const showChange = phase === "confirmed" && !!mineLast;
+
+  // First time the board is in view: replay your last match (the hero match on a first
+  // visit). It only animates what is already recorded and never changes the circle.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const play = () => {
       setLive(true);
-      if (reduced || touched.current) return;
+      const { reduced: r, last: l, phase: p } = now.current;
+      if (r || touched.current || p !== "confirmed" || !isMine(l)) return;
+      const [a, b] = framesFor(l!);
+      setReplay(true);
       setPhase("entering");
       setFa(0);
       setFb(0);
-      timers.current.push(window.setTimeout(() => { setFa(3); setFb(1); }, 500));
-      timers.current.push(window.setTimeout(() => setPhase("waiting"), 2200));
-      timers.current.push(window.setTimeout(() => setPhase("confirmed"), 3800));
+      const at = (ms: number, f: () => void) => timers.current.push(window.setTimeout(f, ms));
+      at(500, () => { setFa(a); setFb(b); });
+      at(2200, () => setPhase("waiting"));
+      at(3800, () => { setPhase("confirmed"); setReplay(false); });
     };
     if (typeof IntersectionObserver === "undefined") return play();
     const io = new IntersectionObserver(
@@ -234,109 +300,87 @@ export default function Scoreboard() {
       io.disconnect();
       clearTimers();
     };
-  }, [reduced]);
-
-  const interact = useCallback(() => {
-    touched.current = true;
-    clearTimers();
   }, []);
 
+  const busy = replay;
+  const act = () => {
+    touched.current = true;
+  };
+
   const setFrames = (who: "a" | "b", n: number) => {
-    interact();
-    if (phase === "confirmed") return;
+    act();
+    if (phase === "confirmed" || busy) return;
     (who === "a" ? setFa : setFb)(Math.max(0, Math.min(5, n)));
     setPhase("entering");
   };
 
-  const send = () => { interact(); setPhase("waiting"); };
-  const confirm = () => { interact(); setPhase("confirmed"); };
-  const dispute = () => { interact(); setPhase("disputed"); };
-  const fix = () => { interact(); setPhase("entering"); };
-  const newMatch = () => {
-    interact();
-    setRa(ra + delta);
-    setRb(rb - delta);
-    setFa(0);
-    setFb(0);
-    setPhase("entering");
-  };
-  const reset = () => {
-    interact();
-    setRa(START);
-    setRb(START);
+  const pick = (id: string) => {
+    act();
+    setOppId(id);
     setFa(0);
     setFb(0);
     setPhase("entering");
   };
 
-  const locked = phase === "confirmed";
+  const send = () => { act(); setPhase("waiting"); };
+  const dispute = () => { act(); setPhase("disputed"); };
+  const fix = () => { act(); setPhase("entering"); };
+  const newMatch = () => { act(); setFa(0); setFb(0); setPhase("entering"); };
+  const confirm = () => {
+    act();
+    if (fa === fb) return;
+    const result = fa > fb
+      ? circle.record(me.id, opp.id, `${fa}–${fb}`)
+      : circle.record(opp.id, me.id, `${fb}–${fa}`);
+    if (result) setPhase("confirmed");
+  };
+
+  const locked = phase === "confirmed" || busy;
   const level = fa === fb;
   const score = `${fa}–${fb}`;
-  const preview = level
-    ? null
-    : `If Usman confirms: Hamza ${delta >= 0 ? "+" : "−"}${Math.abs(delta)}, Usman ${delta <= 0 ? "+" : "−"}${Math.abs(delta)}`;
+  const oName = first(opp.name);
+  const meName = me.name.trim() || "You";
+  const gainIf = level ? 0 : fa > fb ? eloGain(ra, rb) : eloGain(rb, ra);
+  const sign = (n: number) => (n >= 0 ? `+${n}` : `−${-n}`);
 
   let status: React.ReactNode;
   let tone = "info";
   if (phase === "entering") {
     status = level
       ? fa === 0
-        ? "Set the frames each friend won: tap a number or drag a ball."
+        ? "Set the frames each of you won: tap a number or drag a ball."
         : "A match needs a winner. Give one player more frames."
-      : `Hamza is entering ${score}. ${preview}.`;
+      : `You are entering ${score}. If ${oName} confirms: you ${sign(fa > fb ? gainIf : -gainIf)}, ${oName} ${sign(fa > fb ? -gainIf : gainIf)}.`;
   } else if (phase === "waiting") {
-    status = `Hamza entered ${score}. Waiting for Usman to confirm.`;
+    status = `You entered ${score}. Waiting for ${oName} to confirm.`;
     tone = "wait";
   } else if (phase === "confirmed") {
-    status = "Confirmed by both. Ratings updated.";
+    status = mineLast
+      ? `Confirmed by both. You ${sign(myChange)}, ${oName} ${sign(-myChange)}. The leaderboard and feed below have it too.`
+      : "Confirmed by both. Ratings updated.";
     tone = "done";
   } else {
-    status = "Usman disputed the score. No rating moves until it is fixed.";
+    status = `${oName} disputed the score. No rating moves until it is fixed.`;
     tone = "bad";
   }
 
-  const lane = (
-    who: "a" | "b",
-    p: { initials: string; name: string; city: string; frames: number; shown: number; change: number }
-  ) => (
-    <div className="sb-lane">
-      <div className="sb-who">
-        <span className={`sb-avatar sb-ring-${who}`} aria-hidden="true">{p.initials}</span>
-        <span className="sb-who-text">
-          <strong>{p.name}</strong>
-          <span>{p.city}</span>
-        </span>
-      </div>
-      <Rail name={p.name} frames={p.frames} tone={who} locked={locked} onSet={(n) => setFrames(who, n)} />
-      <div className="sb-side">
-        <Stepper label={p.name} value={p.frames} locked={locked} onChange={(n) => setFrames(who, n)} />
-        <div className="sb-rating">
-          <span className="sb-rating-label">Rating</span>
-          <span className="sb-num">{p.shown}</span>
-          {applied && p.change !== 0 && (
-            <span className={`sb-delta ${p.change > 0 ? "sb-delta-up" : "sb-delta-down"}`}>
-              {p.change > 0 ? "+" : "−"}
-              {Math.abs(p.change)}
-            </span>
-          )}
-        </div>
-      </div>
+  const ratingBox = (shown: number, change: number) => (
+    <div className="sb-rating">
+      <span className="sb-rating-label">Rating</span>
+      <span className="sb-num">{shown}</span>
+      {showChange && change !== 0 && (
+        <span className={`sb-delta ${change > 0 ? "sb-delta-up" : "sb-delta-down"}`}>{sign(change)}</span>
+      )}
     </div>
   );
 
   return (
-    <section
-      ref={ref}
-      className={`sb${live ? " sb-live" : ""}`}
-      aria-labelledby="sb-title"
-      onPointerDownCapture={interact}
-      onKeyDownCapture={interact}
-    >
+    <section ref={ref} className={`sb${live ? " sb-live" : ""}`} aria-labelledby="sb-title">
       <div className="sb-face">
         <div className="sb-plate">
-          <h2 id="sb-title" aria-label="Challenge a friend. Both confirm the score. Then the rating moves.">
+          <h2 id="sb-title" aria-label={HEADLINE}>
             <span aria-hidden="true">
-              <Words text="Challenge a friend. Both confirm the score. Then the rating moves." />
+              <Words text={HEADLINE} />
             </span>
           </h2>
           <div className="sb-kiss" aria-hidden="true">
@@ -344,50 +388,91 @@ export default function Scoreboard() {
             <span className="sb-ball sb-ball-cue"><i /></span>
           </div>
           <p className="sb-sub">
-            Try it. Set the frames, send the score, then confirm or dispute it as Usman. Ratings only
-            move once both agree.
+            Send your friend a score, then confirm or dispute it as them. Ratings move here and
+            on the leaderboard below.
           </p>
         </div>
 
         <div className="sb-play">
-          {lane("a", { initials: "HA", name: "Hamza Ali", city: "Lahore", frames: fa, shown: shownA, change: delta })}
-          {lane("b", { initials: "UT", name: "Usman Tariq", city: "Karachi", frames: fb, shown: shownB, change: -delta })}
+          <div className="sb-lane">
+            <div className="sb-who">
+              <span className="sb-avatar" style={{ ["--hue" as string]: me.hue }} aria-hidden="true">{initials(meName)}</span>
+              <span className="sb-who-text">
+                <strong>{meName}</strong>
+                <span>{tierOf(shownA).name}</span>
+              </span>
+            </div>
+            <Rail name={meName} frames={fa} hue={me.hue} locked={locked} onSet={(n) => setFrames("a", n)} />
+            <div className="sb-side">
+              <Stepper label={meName} value={fa} locked={locked} onChange={(n) => setFrames("a", n)} />
+              {ratingBox(shownA, myChange)}
+            </div>
+          </div>
+
+          <div className="sb-lane">
+            <div className="sb-who">
+              <span className="sb-avatar" style={{ ["--hue" as string]: opp.hue }} aria-hidden="true">{initials(opp.name)}</span>
+              <span className="sb-who-text">
+                <label className="sb-pick">
+                  <span className="visually-hidden">Your opponent</span>
+                  <select
+                    value={opp.id}
+                    disabled={busy || phase === "waiting" || phase === "disputed"}
+                    onChange={(e) => pick(e.target.value)}
+                  >
+                    {others.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name || "Unnamed"}
+                      </option>
+                    ))}
+                  </select>
+                  <Chevron />
+                </label>
+                <span>{tierOf(shownB).name}</span>
+              </span>
+            </div>
+            <Rail name={opp.name} frames={fb} hue={opp.hue} locked={locked} onSet={(n) => setFrames("b", n)} />
+            <div className="sb-side">
+              <Stepper label={opp.name} value={fb} locked={locked} onChange={(n) => setFrames("b", n)} />
+              {ratingBox(shownB, -myChange)}
+            </div>
+          </div>
 
           <div className="sb-status">
             <div className="sb-ticks" aria-hidden="true">
               <div className={`sb-tick${phase === "waiting" || phase === "confirmed" || phase === "disputed" ? " is-on" : ""}`}>
                 <span className="sb-tick-mark"><Tick /></span>
-                <span className="sb-tick-name">Hamza</span>
+                <span className="sb-tick-name">You</span>
               </div>
               <div className={`sb-tick${phase === "confirmed" ? " is-on" : ""}${phase === "waiting" ? " is-wait" : ""}${phase === "disputed" ? " is-bad" : ""}`}>
                 <span className="sb-tick-mark">{phase === "disputed" ? <Cross /> : <Tick />}</span>
-                <span className="sb-tick-name">Usman</span>
+                <span className="sb-tick-name">{oName}</span>
               </div>
             </div>
             <p className={`sb-status-text sb-tone-${tone}`} aria-live="polite">{status}</p>
             <div className="sb-actions">
               {phase === "entering" && (
-                <button type="button" className="sb-btn sb-btn-main" disabled={level} onClick={send}>
-                  Send to Usman
+                <button key="send" type="button" className="sb-btn sb-btn-main" disabled={level || busy} onClick={send}>
+                  Send to {oName}
                 </button>
               )}
               {phase === "waiting" && (
                 <>
-                  <button type="button" className="sb-btn sb-btn-go" onClick={confirm}>
-                    <Tick /> Confirm as Usman
+                  <button key="confirm" type="button" className="sb-btn sb-btn-go" disabled={busy} onClick={confirm}>
+                    <Tick /> Confirm as {oName}
                   </button>
-                  <button type="button" className="sb-btn" onClick={dispute}>
+                  <button key="dispute" type="button" className="sb-btn" disabled={busy} onClick={dispute}>
                     Dispute
                   </button>
                 </>
               )}
               {phase === "disputed" && (
-                <button type="button" className="sb-btn sb-btn-main" onClick={fix}>
+                <button key="fix" type="button" className="sb-btn sb-btn-main" onClick={fix}>
                   Fix the score
                 </button>
               )}
               {phase === "confirmed" && (
-                <button type="button" className="sb-btn sb-btn-main" onClick={newMatch}>
+                <button key="again" type="button" className="sb-btn sb-btn-main" disabled={busy} onClick={newMatch}>
                   Play another match
                 </button>
               )}
@@ -396,14 +481,10 @@ export default function Scoreboard() {
         </div>
 
         <div className="sb-foot">
-          <span>Sample friends and ratings. The app&rsquo;s exact rating formula may differ.</span>
-          <button type="button" className="sb-replay" onClick={reset}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 3-6.7" />
-              <path d="M3 4v5h5" />
-            </svg>
-            Reset ratings
-          </button>
+          <span>Sample friends, kept in this browser. Same rating maths as the app.</span>
+          <Link className="sb-link" href="/how-it-works#rating-title">
+            How ratings and disputes work
+          </Link>
         </div>
       </div>
     </section>

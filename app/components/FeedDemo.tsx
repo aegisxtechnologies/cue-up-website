@@ -92,7 +92,7 @@ export default function FeedDemo() {
       </form>
 
       <ul className="fd-list">
-        {posts.slice(0, 5).map((p) => {
+        {posts.slice(0, 4).map((p) => {
           const author = who(p.by);
           return (
             <li className="fd-post" key={p.id}>

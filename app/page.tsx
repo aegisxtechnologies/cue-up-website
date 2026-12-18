@@ -5,25 +5,8 @@ import Scoreboard from "./components/Scoreboard";
 import PracticeTable from "./components/PracticeTable";
 import FriendsLadder from "./components/FriendsLadder";
 import FeedDemo from "./components/FeedDemo";
-import { ArrowRight, Ban, Challenge, Pencil, ShieldCheck } from "./components/Icons";
-
-const STEPS = [
-  {
-    icon: Challenge,
-    title: "Challenge",
-    text: "Pick a friend, a club and a format: 15, 10 or 6 reds, best of 1, 3 or 5 frames.",
-  },
-  {
-    icon: Pencil,
-    title: "Play and enter the score",
-    text: "Play your match. When you finish, one of you enters the score.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Confirm",
-    text: "The other player confirms it and both ratings move. Wrong score? They dispute it instead.",
-  },
-];
+import ShareWhatsApp from "./components/ShareWhatsApp";
+import { ArrowRight, Ban } from "./components/Icons";
 
 const FEATURE_INDEX = [
   { id: "start", t: "Getting started", d: "Profile, starting rating, clubs and friends" },
@@ -68,6 +51,7 @@ export default function Home() {
               className="phone-back"
               src="/screens/leaderboard.webp"
               alt="Friends leaderboard screen of the CueUp app, with sample data"
+              lazy
             />
             <PhoneShot
               className="phone-front"
@@ -83,43 +67,14 @@ export default function Home() {
 
       <Scoreboard />
 
-      <section className="section" aria-labelledby="how-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="how-title">A result counts when both players say so.</h2>
-            <p>
-              No confirmation, no rating change. That is the whole rule, and it is why the
-              leaderboard between you and your friends means something.
-            </p>
-          </div>
-          <ol className="steps">
-            {STEPS.map((s, i) => (
-              <li className="step" key={s.title}>
-                <span className="step-icon" aria-hidden="true">
-                  <s.icon />
-                </span>
-                <h3>
-                  <span className="step-n">{i + 1}.</span> {s.title}
-                </h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-          <Link className="text-link" href="/how-it-works">
-            How ratings and disputes work
-            <ArrowRight className="icon icon-sm" />
-          </Link>
-        </div>
-      </section>
-
       <section className="section feature" aria-labelledby="ranked-title">
         <div className="wrap feature-grid">
           <div className="feature-copy">
             <h2 id="ranked-title">Your friends, ranked.</h2>
             <p>
               The friends leaderboard sorts your circle by rating, and every rating carries a tier,
-              from Beginner to Snooker Legend. Try it: put in your own friends&rsquo; names, add
-              someone, and record a result.
+              from Beginner to Snooker Legend. Results you confirm on the board above land here.
+              Rename anyone to one of your own friends, or add someone new.
             </p>
             <ul className="ticks">
               <li>Pick your starting rating when you join</li>
@@ -132,7 +87,7 @@ export default function Home() {
               <ArrowRight className="icon icon-sm" />
             </Link>
           </div>
-          <div className="feature-art feature-live">
+          <div className="feature-live">
             <FriendsLadder />
           </div>
         </div>
@@ -143,9 +98,8 @@ export default function Home() {
           <div className="feature-copy">
             <h2 id="feed-title">Shabash for every big break.</h2>
             <p>
-              The feed shows results, breaks and challenges from your friends and clubs. Give a
-              Shabash, reply in the comments, and follow the pros. Post something here, or record a
-              result on the leaderboard above and watch it land.
+              The feed shows results, breaks and challenges from your friends and clubs. Confirmed
+              results post themselves. Write your own post, add a break, and give a Shabash.
             </p>
             <ul className="ticks">
               <li>Post an update or a break</li>
@@ -157,7 +111,7 @@ export default function Home() {
               <ArrowRight className="icon icon-sm" />
             </Link>
           </div>
-          <div className="feature-art feature-live">
+          <div className="feature-live">
             <FeedDemo />
           </div>
         </div>
@@ -194,6 +148,7 @@ export default function Home() {
             <PhoneShot
               src="/screens/clubs.webp"
               alt="Clubs screen of the CueUp app listing clubs by city, with sample data"
+              lazy
             />
           </div>
         </div>
@@ -217,6 +172,7 @@ export default function Home() {
             <PhoneShot
               src="/screens/pros.webp"
               alt="Pakistan pros screen of the CueUp app listing six players from news reports"
+              lazy
             />
           </div>
         </div>
@@ -263,7 +219,8 @@ export default function Home() {
       <section className="section closing" aria-labelledby="close-title">
         <div className="wrap closing-in">
           <h2 id="close-title">See you on the board.</h2>
-          <p>Ratings you can trust, because both players signed off on every result.</p>
+          <p>Know a friend who would play? Send them CueUp, and settle it on the table.</p>
+          <ShareWhatsApp />
           <p className="status">
             <span className="dot" aria-hidden="true" />
             In development. Android first, iPhone after.

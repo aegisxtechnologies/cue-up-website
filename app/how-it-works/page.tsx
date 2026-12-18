@@ -47,7 +47,8 @@ export default function HowItWorks() {
           <h1>A result counts when both players say so.</h1>
           <p className="lead">
             Three steps from &ldquo;want a game?&rdquo; to a rating you can trust. The whole thing
-            is built for the table: one hand, low light, half a minute to log a result.
+            is built for the table: one hand, low light, and a target of half a minute to log a
+            result.
           </p>
         </div>
       </header>
@@ -183,22 +184,22 @@ export default function HowItWorks() {
           </div>
           <div className="rating-demo" role="group" aria-label="Sample rating change">
             <div className="rating-line">
-              <span className="avatar avatar-green" aria-hidden="true">AK</span>
-              <span className="rating-name">You</span>
+              <span className="avatar avatar-green" aria-hidden="true">Y</span>
+              <span className="rating-name">You win</span>
               <span className="rating-figs">
                 1200 <ArrowRight className="icon icon-sm" /> <strong>1212</strong>
               </span>
               <span className="delta delta-up">+12</span>
             </div>
             <div className="rating-line">
-              <span className="avatar avatar-amber" aria-hidden="true">HA</span>
-              <span className="rating-name">Hamza</span>
+              <span className="avatar avatar-amber" aria-hidden="true">F</span>
+              <span className="rating-name">Your friend</span>
               <span className="rating-figs">
                 1200 <ArrowRight className="icon icon-sm" /> <strong>1188</strong>
               </span>
               <span className="delta delta-down">−12</span>
             </div>
-            <p className="sample-note">Sample players at equal ratings.</p>
+            <p className="sample-note">Two players at equal ratings. Beat someone rated 110 above you and the win is worth 16.</p>
           </div>
         </div>
       </section>

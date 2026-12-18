@@ -449,7 +449,23 @@ function drawCue(ctx: CanvasRenderingContext2D, x: number, y: number, ang: numbe
 type Stats = { points: number; brk: number; best: number; shots: number; message: string };
 const HELLO = "Tap or drag on the table to aim. Pull the power stick down and let go to shoot.";
 
+function ExpandIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+    </svg>
+  );
+}
+function CollapseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+    </svg>
+  );
+}
+
 export default function PracticeTable() {
+  const root = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const tableLayer = useRef<HTMLCanvasElement | null>(null);
@@ -473,6 +489,10 @@ export default function PracticeTable() {
   const [chalk, setChalk] = useState(1);
   const [busy, setBusy] = useState(false);
   const [stats, setStats] = useState<Stats>({ points: 0, brk: 0, best: 0, shots: 0, message: HELLO });
+  // Full screen: the table fills the screen (and turns sideways on phones that allow it).
+  const [immersive, setImmersive] = useState(false);
+  const immersiveRef = useRef(false);
+  const usedFullscreen = useRef(false);
   spinRef.current = spin;
   chalkRef.current = chalk;
 
@@ -633,12 +653,14 @@ export default function PracticeTable() {
     if (!el || !c) return;
     const width = el.clientWidth;
     if (width < 40) return; // not laid out yet
-    // Orientation follows the whole play area, so the side panel never flips it.
-    const portrait = (el.parentElement?.clientWidth ?? width) < 640;
+    const imm = immersiveRef.current;
+    // In the page, orientation follows the whole play area, so the side panel never flips it.
+    // Full screen, the table takes whichever way round fits the space it has.
+    const portrait = imm ? el.clientHeight > width * 1.05 : (el.parentElement?.clientWidth ?? width) < 640;
     const tw = (portrait ? W : L) + RAIL * 2;
     const th = (portrait ? L : W) + RAIL * 2;
     let s = width / tw;
-    const maxH = window.innerHeight * (portrait ? 0.7 : 0.8);
+    const maxH = imm ? Math.max(120, el.clientHeight) : window.innerHeight * (portrait ? 0.7 : 0.8);
     s = Math.min(s, maxH / th);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     view.current = { s, portrait, dpr };
@@ -672,6 +694,76 @@ export default function PracticeTable() {
   }, [resize]);
 
   useEffect(() => requestRender(), [spin, chalk, requestRender]);
+
+  /* ---------- full screen ---------- */
+  const enterFull = useCallback(async () => {
+    immersiveRef.current = true;
+    setImmersive(true);
+    const el = root.current;
+    try {
+      if (el?.requestFullscreen && !document.fullscreenElement) {
+        await el.requestFullscreen({ navigationUI: "hide" });
+        usedFullscreen.current = true;
+      }
+    } catch {
+      /* not allowed here: the fixed overlay still fills the window */
+    }
+    try {
+      // Phones: turn the table sideways, where the browser lets a page do that.
+      const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
+      if (usedFullscreen.current && window.matchMedia("(pointer: coarse)").matches) await o.lock?.("landscape");
+    } catch {
+      /* orientation lock not supported: the layout adapts either way */
+    }
+    if (window.matchMedia("(orientation: portrait) and (pointer: coarse)").matches) {
+      setStats((s) => (s.shots === 0 ? { ...s, message: "Turn your phone sideways for a bigger table." } : s));
+    }
+    canvas.current?.focus({ preventScroll: true });
+  }, []);
+
+  const exitFull = useCallback(async () => {
+    immersiveRef.current = false;
+    setImmersive(false);
+    try {
+      screen.orientation?.unlock?.();
+    } catch {
+      /* nothing to unlock */
+    }
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    usedFullscreen.current = false;
+  }, []);
+
+  useEffect(() => {
+    if (!immersive) return;
+    const html = document.documentElement;
+    const before = html.style.overflow;
+    html.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented) exitFull();
+    };
+    // Leaving browser full screen (Esc, back gesture) also leaves the table's full screen.
+    const onFs = () => {
+      if (!document.fullscreenElement && usedFullscreen.current) exitFull();
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("fullscreenchange", onFs);
+    return () => {
+      html.style.overflow = before;
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("fullscreenchange", onFs);
+    };
+  }, [immersive, exitFull]);
+
+  // After leaving full screen, bring the table back into view. Wait a moment: leaving browser
+  // full screen (and turning the phone back upright) restores the old scroll position first.
+  const wasImmersive = useRef(false);
+  useEffect(() => {
+    const left = wasImmersive.current && !immersive;
+    wasImmersive.current = immersive;
+    if (!left) return;
+    const t = window.setTimeout(() => root.current?.scrollIntoView({ block: "start" }), 300);
+    return () => window.clearTimeout(t);
+  }, [immersive]);
 
   /* ---------- shot lifecycle ---------- */
   const finishShot = useCallback(() => {
@@ -856,13 +948,29 @@ export default function PracticeTable() {
   };
 
   return (
-    <div className="pt">
-      <div className="pt-hud" aria-live="polite">
+    <div
+      ref={root}
+      className={`pt${immersive ? " is-immersive" : ""}`}
+      role={immersive ? "dialog" : undefined}
+      aria-modal={immersive ? true : undefined}
+      aria-label={immersive ? "Practice table, full screen" : undefined}
+    >
+      <div className="pt-hud">
         <div className="pt-stat"><span>Points</span><strong>{stats.points}</strong></div>
         <div className="pt-stat"><span>Break</span><strong>{stats.brk}</strong></div>
-        <div className="pt-stat"><span>Best break</span><strong>{Math.max(stats.best, stats.brk)}</strong></div>
-        <div className="pt-stat"><span>Shots</span><strong>{stats.shots}</strong></div>
-        <p className="pt-msg">{stats.message}</p>
+        <div className="pt-stat pt-stat-extra"><span>Best break</span><strong>{Math.max(stats.best, stats.brk)}</strong></div>
+        <div className="pt-stat pt-stat-extra"><span>Shots</span><strong>{stats.shots}</strong></div>
+        <p className="pt-msg" aria-live="polite">{stats.message}</p>
+        <button type="button" className="pt-full" onClick={immersive ? exitFull : enterFull}>
+          {immersive ? <CollapseIcon /> : <ExpandIcon />}
+          {immersive ? (
+            <span>
+              Exit<span className="visually-hidden"> full screen</span>
+            </span>
+          ) : (
+            <span>Play full screen</span>
+          )}
+        </button>
       </div>
 
       <div className="pt-play">

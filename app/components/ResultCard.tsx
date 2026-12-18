@@ -33,8 +33,8 @@ export default function ResultCard() {
         <span>Your rating</span>
         <span className="rating-num">
           <span className="rating-old" aria-hidden="true">1200</span>
-          <span className="rating-new">1212</span>
-          <span className="rating-delta">+12</span>
+          <span className="rating-new">1216</span>
+          <span className="rating-delta">+16</span>
         </span>
       </div>
     </div>

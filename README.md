@@ -6,14 +6,16 @@ Project folder for the CueUp website (Firebase project: cueup-b02a0).
 
 Home (`/`), Features (`/features`), How it works (`/how-it-works`), Clubs (`/clubs`), Pakistan pros (`/pros`) and About and fair play (`/about`).
 
-Home has four things to play with:
+Home has four things to play with, and the first three tell one story:
 
-- **Scoreboard**: set the frames, send, confirm or dispute, and both ratings move.
-- **Friends leaderboard**: rename players, add friends with a starting rating, record a result; the board re-sorts and tiers change.
-- **Feed**: post an update or a break, give Shabash; results recorded on the leaderboard land here. Leaderboard and feed share state (`app/components/circle.ts`) saved in the visitor's browser only.
-- **Practice table**: snooker physics (cushions, pockets, top/back and side spin), a ghost-ball aim guide, a cue you pull back with the power stick, chalk and miscues. Controls sit on the left of the table.
+- **Scoreboard**: you against a friend you pick. Set the frames, send, then confirm or dispute as your friend. Confirming moves both ratings on the leaderboard and posts the result to the feed. The first time it scrolls into view it replays the hero match (You 3–1 Hamza, +16) without changing anything.
+- **Friends leaderboard**: rename players, record a result between two friends, add a friend with a starting rating (with Undo if you remove one); the list re-sorts and tiers change.
+- **Feed**: post an update or a break, give Shabash; confirmed results post themselves.
+- **Practice table**: snooker physics (cushions, pockets, top/back and side spin), a ghost-ball aim guide, a cue you pull back with the power stick, chalk and miscues. Controls sit on the left of the table. "Play full screen" fills the screen and turns sideways on phones that allow it.
 
-Rating rules (K = 24, starting ratings, tiers) live in `app/lib/rating.ts`. The Features page uses 30 screens from the app prototype in `public/screens/`.
+The scoreboard, leaderboard and feed share one sample circle (`app/components/circle.ts`), saved in the visitor's browser only. It starts just after the hero card's match: You 1216, Hamza 1294.
+
+Rating rules (K = 24, starting ratings, tiers) live in `app/lib/rating.ts`. The Features page uses 30 screens from the app prototype in `public/screens/`; each opens large when tapped. The Clubs page shows the clubs list, a club page and "Suggest a club". A "Share on WhatsApp" link sits in the Home closing and the footer.
 
 ## Run and build
 

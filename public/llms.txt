@@ -7,7 +7,7 @@
 - [Home](/): what CueUp is, a playable scoreboard, a friends leaderboard and feed you can try, and a practice snooker table.
 - [Features](/features): every part of the app with real screens: getting started, the feed, challenges, results and disputes, rating tiers, friends, clubs, Pakistan pros, profile and privacy.
 - [How it works](/how-it-works): challenge, play and enter the score, confirm or dispute; match formats (15, 10 or 6 reds; best of 1, 3 or 5); how the rating moves; the seven rating tiers.
-- [Clubs](/clubs): how clubs appear in CueUp; launch in Islamabad and Rawalpindi.
+- [Clubs](/clubs): the clubs list, a page for every club (tables, members, hours, friends who play there, Challenge here), and suggesting a missing club, which CueUp checks before it appears; launch in Islamabad and Rawalpindi.
 - [Pakistan pros](/pros): six players from January 2026 news reports. Not an official PBSA ranking.
 - [About and fair play](/about): who CueUp is for, the fair-play rules, and what is in the first release.
 

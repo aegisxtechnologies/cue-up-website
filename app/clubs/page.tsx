@@ -8,7 +8,7 @@ export const metadata = pageMeta({
   path: "/clubs",
   title: "Snooker clubs in Islamabad and Rawalpindi",
   description:
-    "CueUp starts with snooker clubs in Islamabad and Rawalpindi. See tables, opening hours and members, and pick your club when you challenge a friend.",
+    "CueUp starts with snooker clubs in Islamabad and Rawalpindi. See tables, opening hours, members and which friends play there, pick your club when you challenge a friend, and suggest a club that is missing.",
 });
 
 const SAMPLE_CLUBS = [
@@ -36,8 +36,8 @@ export default function Clubs() {
         <div className="wrap">
           <h1>Find a table near you.</h1>
           <p className="lead">
-            Every match on CueUp happens at a club. Pick yours when you challenge a friend, and see
-            how many players have joined. CueUp starts in Islamabad and Rawalpindi.
+            Every match on CueUp happens at a club. Find one near you, see who plays there, and pick
+            it when you challenge a friend. CueUp starts in Islamabad and Rawalpindi.
           </p>
         </div>
       </header>
@@ -45,7 +45,11 @@ export default function Clubs() {
       <section className="section feature" aria-labelledby="list-title">
         <div className="wrap feature-grid">
           <div className="feature-copy">
-            <h2 id="list-title">What a club shows.</h2>
+            <h2 id="list-title">Every club, in one list.</h2>
+            <p>
+              Search by name or filter by city. Each club shows where it is, how many tables it
+              has and when it is open, so you know where to play before you set up a match.
+            </p>
             <ul className="ticks">
               <li>Where it is, by area and city</li>
               <li>How many tables it has</li>
@@ -58,6 +62,57 @@ export default function Clubs() {
               src="/screens/clubs.webp"
               alt="Clubs screen of the CueUp app with a search field, city filters and a list of clubs, with sample data"
               priority
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="section feature feature-flip" aria-labelledby="page-title">
+        <div className="wrap feature-grid">
+          <div className="feature-copy">
+            <h2 id="page-title">A page for every club.</h2>
+            <p>
+              Open a club to see its tables, members and opening hours, and which of your friends
+              play there. Join the clubs you play at, and they are the ones you pick from when you
+              set up a match.
+            </p>
+            <ul className="ticks">
+              <li>See which friends play there</li>
+              <li>Browse the members</li>
+              <li>Challenge here: the club is already filled in</li>
+              <li>Join or leave whenever you like</li>
+            </ul>
+          </div>
+          <div className="feature-art">
+            <PhoneShot
+              src="/screens/club-detail.webp"
+              alt="Club page in the CueUp app with tables, members, opening hours, friends who play there and a Challenge here button, with sample data"
+              lazy
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="section feature" aria-labelledby="suggest-title">
+        <div className="wrap feature-grid">
+          <div className="feature-copy">
+            <h2 id="suggest-title">Missing your club? Suggest it.</h2>
+            <p>
+              Send the club&rsquo;s name, area and city, and the owner&rsquo;s number if you have
+              it. CueUp checks each club before it appears, and club owners can claim their page
+              later.
+            </p>
+            <ul className="ticks">
+              <li>Checked before it goes live</li>
+              <li>Owners can claim their page</li>
+              <li>Any city, not only the first two</li>
+            </ul>
+          </div>
+          <div className="feature-art">
+            <PhoneShot
+              src="/screens/suggest-club.webp"
+              alt="Suggest a club screen in the CueUp app with club name, area, city and an optional owner's phone number, with sample data"
+              lazy
             />
           </div>
         </div>
@@ -102,7 +157,6 @@ export default function Clubs() {
           <p className="sample-note">Sample clubs. Names, hours and member counts are invented.</p>
         </div>
       </section>
-
 
       <section className="section closing" aria-labelledby="next-title">
         <div className="wrap closing-in">

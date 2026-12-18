@@ -1,7 +1,7 @@
 import Link from "next/link";
 import JsonLd, { breadcrumbs } from "../components/JsonLd";
 import { pageMeta, SITE_URL } from "../lib/site";
-import { ArrowRight, Ban, Check, Flag, Info, Phone } from "../components/Icons";
+import { ArrowRight, Ban, Check, Flag, Info, Phone, ShieldCheck } from "../components/Icons";
 
 export const metadata = pageMeta({
   path: "/about",
@@ -27,7 +27,7 @@ const RULES = [
     text: "CueUp is for bragging rights. There is no money anywhere in the app, and if someone posts about betting you can report it.",
   },
   {
-    icon: Flag,
+    icon: ShieldCheck,
     title: "Report, block and hide.",
     text: "Report a post or a player for spam, abuse, fake scores or betting. Block anyone so they can't see or challenge you, and choose whether only friends can challenge you.",
   },
@@ -62,7 +62,7 @@ export default function About() {
               is ahead. Later, players who want to chase a rating against more of the club.
             </p>
             <p>
-              It is built for the table: one hand, low light, and about thirty seconds from
+              It is built for the table: one hand, low light, and a target of thirty seconds from
               &ldquo;we finished&rdquo; to &ldquo;result entered&rdquo;.
             </p>
           </div>
@@ -70,19 +70,19 @@ export default function About() {
       </section>
 
       <section className="section" aria-labelledby="fair-title">
-        <div className="wrap">
-          <div className="section-head">
+        <div className="wrap about-grid">
+          <div className="about-side">
             <h2 id="fair-title">Fair play.</h2>
-            <p>Four rules that never change.</p>
+            <p>Five rules that never change.</p>
           </div>
           <ul className="rules">
             {RULES.map((r) => (
               <li className="rule" key={r.title}>
-                <span className="rule-icon" aria-hidden="true">
-                  <r.icon />
-                </span>
-                <h3>{r.title}</h3>
-                <p>{r.text}</p>
+                <r.icon className="icon rule-icon" />
+                <div>
+                  <h3>{r.title}</h3>
+                  <p>{r.text}</p>
+                </div>
               </li>
             ))}
           </ul>

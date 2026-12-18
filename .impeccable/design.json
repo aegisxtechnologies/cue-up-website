@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T17:53:55.948377+00:00",
+  "generatedAt": "2026-12-17T19:12:39.376593+00:00",
   "title": "Design System: CueUp website",
   "extensions": {
     "colorMeta": {
@@ -226,7 +226,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Step, rule, club and pro names."
+        "purpose": "Rule, club and pro names, panel titles."
       },
       "lead": {
         "displayName": "Lead",
@@ -239,6 +239,10 @@
       "label": {
         "displayName": "Label",
         "purpose": "Pills, nav, facts, numbers."
+      },
+      "numerals": {
+        "displayName": "Numerals",
+        "purpose": "Big Shoulders Display: the scoreboard headline, and big numbers only (ratings, scores, breaks, table HUD, tier figures). Never running text."
       }
     },
     "shadows": [
@@ -266,7 +270,7 @@
       },
       {
         "name": "hero-moment",
-        "value": "phones rise 1s; card in at 0.6s; waiting to confirmed at 2.6s; rating 1200 to 1211 at 3s",
+        "value": "phones rise 1s; card in at 0.6s; waiting to confirmed at 2.6s; rating 1200 to 1216 at 3s",
         "purpose": "The one authored moment; reduced motion shows the final state."
       }
     ],
@@ -329,7 +333,7 @@
       "name": "Result Card",
       "kind": "custom",
       "description": "Signature: a sample result confirmed by both, rating moved.",
-      "html": "<div class=\"ds-result\"><div class=\"ds-row\"><span class=\"ds-av\">HA</span><div class=\"ds-t\"><b>You vs Hamza Ali</b><small>15 reds, best of 5</small></div><b class=\"ds-score\">3–1</b></div><p class=\"ds-done\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg> Confirmed by both</p><div class=\"ds-rating\"><span>Your rating</span><span><b>1211</b> <em>+11</em></span></div></div>",
+      "html": "<div class=\"ds-result\"><div class=\"ds-row\"><span class=\"ds-av\">HA</span><div class=\"ds-t\"><b>You vs Hamza Ali</b><small>15 reds, best of 5</small></div><b class=\"ds-score\">3–1</b></div><p class=\"ds-done\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg> Confirmed by both</p><div class=\"ds-rating\"><span>Your rating</span><span><b>1216</b> <em>+16</em></span></div></div>",
       "css": ".ds-result{font-family:Inter,system-ui,sans-serif;width:340px;padding:18px;border-radius:20px;background:#141414;border:1px solid #2c2c2c;color:#f5f5f5;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}.ds-row{display:flex;align-items:center;gap:12px}.ds-av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid #f2a24e;background:#1e1e1e;font-size:13px;font-weight:800}.ds-t{flex:1;display:grid;font-size:15px}.ds-t small{color:#a0a0a0;font-size:13px}.ds-score{font-size:24px;font-variant-numeric:tabular-nums}.ds-done{display:flex;align-items:center;gap:10px;min-height:44px;margin:14px 0 0;padding:0 14px;border-radius:12px;background:rgba(47,203,94,.12);color:#7be29a;font-weight:700;font-size:14px}.ds-done svg{color:#2fcb5e}.ds-rating{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid #2c2c2c;color:#a0a0a0;font-size:14px}.ds-rating b{font-size:22px;color:#2fcb5e;font-variant-numeric:tabular-nums}.ds-rating em{font-style:normal;padding:2px 8px;border-radius:999px;background:rgba(47,203,94,.12);color:#7be29a;font-weight:800;font-size:13px}"
     },
     {
@@ -342,12 +346,14 @@
   ],
   "narrative": {
     "northStar": "The app, opened up",
-    "overview": "The website is the CueUp app laid flat on a page. It uses the same near-black wall, the same green for \"confirmed\", the same white primary button and the same Inter type, so a player who sees the site and then the app recognises one product. The design is a well-made standard app site in the manner of Chess.com: bold headlines, real app screens in dark phone frames, plain sections, nothing themed or costumed.\n\nProof beats decoration. The pages are built on the real app screens and one authored moment, a result card that goes from waiting to confirmed while the rating moves. Every name, club and rating shown is sample data and is labelled as such.\n\nThe site rejects the previous scoreboard costume (baize board, condensed signage type, ball-coloured rails), neon glows, glass panels and decorative icon tiles.",
+    "overview": "The website is the CueUp app laid flat on a page. It uses the same near-black wall, the same green for \"confirmed\", the same white primary button and the same Inter type, so a player who sees the site and then the app recognises one product. The design is a well-made standard app site in the manner of Chess.com: bold headlines, real app screens in dark phone frames, plain sections; the only themed pieces are the snooker demos on Home.\n\nProof beats decoration. The pages are built on the real app screens and one authored moment, a result card that goes from waiting to confirmed while the rating moves. Every name, club and rating shown is sample data and is labelled as such.\n\nThe site rejects neon glows, radial glow decoration, glass panels and decorative icon tiles. The snooker pieces (the baize scoreboard, the practice table and the tier ladder) keep their game look inside their own frames.",
     "keyCharacteristics": [
       "Dark wall with one affirmative green; amber only for \"waiting\".",
       "Inter at every size; heavy, tightly tracked headlines; tabular figures for scores and ratings.",
-      "Real app screens in phone frames as the main imagery.",
-      "Five pages sharing one sticky header and one footer."
+      "Real app screens in phone frames as the main imagery; every screen opens large.",
+      "Six pages sharing one sticky header and one footer.",
+      "One sample story across Home: hero card, scoreboard, leaderboard and feed read from one sample circle.",
+      "Themed exceptions at the owner's request: the baize scoreboard and the practice table on Home."
     ],
     "rules": [
       {
@@ -372,15 +378,18 @@
       "**Do** use green (#2FCB5E) for confirmed and amber (#F2A24E) for waiting, consistently.",
       "**Do** keep sample stories consistent within a page (the hero card's 3–1 against Hamza matches the Play screen's recent match).",
       "**Do** draw icons as inline SVG, 24px grid, 2px stroke, round caps.",
-      "**Do** keep touch targets at least 44–48px and the green 2px focus ring."
+      "**Do** keep touch targets at least 44–48px and the green 2px focus ring.",
+      "**Do** keep sample stories consistent: one sample circle feeds the hero card, scoreboard, leaderboard and feed."
     ],
     "donts": [
       "**Don't** show betting, stakes, prizes or money anywhere.",
       "**Don't** present the Pakistan pros or any ranking as official or PBSA-endorsed.",
       "**Don't** put a small label or \"Step 1\" line above a heading; put the number in the heading.",
       "**Don't** use emoji or Unicode glyphs as icons, gradient text, glass panels or one-sided borders.",
-      "**Don't** bring back the scoreboard costume: baize, condensed signage type, ball-coloured rails.",
-      "**Don't** name a CSS class after a Tailwind utility (`table`, `hidden`, `block`, `grid`, `flex`); Tailwind is imported and would style it."
+      "**Don't** spread the baize, wood or ball rails beyond the snooker pieces; Big Shoulders Display may set big numbers elsewhere, never running text.",
+      "**Don't** name a CSS class after a Tailwind utility (`table`, `hidden`, `block`, `grid`, `flex`); Tailwind is imported and would style it.",
+      "**Don't** use radial glows as decoration, or nest a card inside a card inside a panel.",
+      "**Don't** number sections (01, 02) unless the order matters."
     ]
   }
 }
